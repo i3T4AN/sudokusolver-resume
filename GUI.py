@@ -1,4 +1,8 @@
-# GUI.py
+# i3T4AN (Ethan Blair)
+# Project: sudokusolver-resume
+# File: GUI.py
+# First tracked: 2021-11-06
+
 import pygame
 import time
 pygame.font.init()
@@ -40,7 +44,6 @@ class Grid:
         self.cubes[row][col].set_temp(val)
 
     def draw(self):
-        # Draw Grid Lines
         gap = self.width / 9
         for i in range(self.rows+1):
             if i % 3 == 0 and i != 0:
@@ -50,13 +53,11 @@ class Grid:
             pygame.draw.line(self.win, (0,0,0), (0, i*gap), (self.width, i*gap), thick)
             pygame.draw.line(self.win, (0, 0, 0), (i * gap, 0), (i * gap, self.height), thick)
 
-        # Draw Cubes
         for i in range(self.rows):
             for j in range(self.cols):
                 self.cubes[i][j].draw(self.win)
 
     def select(self, row, col):
-        # Reset all other
         for i in range(self.rows):
             for j in range(self.cols):
                 self.cubes[i][j].selected = False
@@ -224,14 +225,11 @@ def valid(bo, num, pos):
 
 def redraw_window(win, board, time, strikes):
     win.fill((255,255,255))
-    # Draw time
     fnt = pygame.font.SysFont("comicsans", 40)
     text = fnt.render("Time: " + format_time(time), 1, (0,0,0))
     win.blit(text, (540 - 160, 560))
-    # Draw Strikes
     text = fnt.render("X " * strikes, 1, (255, 0, 0))
     win.blit(text, (20, 560))
-    # Draw grid and board
     board.draw()
 
 

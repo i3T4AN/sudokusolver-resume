@@ -1,4 +1,8 @@
-# solver.py
+# i3T4AN (Ethan Blair)
+# Project: sudokusolver-resume
+# File: solver (text).py
+# First tracked: 2021-11-06
+
 def solve(bo):
     """
     Solves a sudoku board using backtracking
